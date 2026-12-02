@@ -144,6 +144,10 @@ jobs:
     steps:
       - name: Check validation result
         run: |
+          if [[ "${{ needs.detect-changes.result }}" != "success" ]]; then
+            echo "Change detection failed with result: ${{ needs.detect-changes.result }}"
+            exit 1
+          fi
           for result in "${{ needs.validate-cask.result }}" "${{ needs.validate-formula.result }}"; do
             if [[ "$result" != "success" && "$result" != "skipped" ]]; then
               echo "Validation failed with result: $result"

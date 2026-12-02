@@ -25,7 +25,7 @@ jobs:
       - name: Get changes
         id: changed
         run: |
-          CASKS=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Casks/*.rb' | xargs -I{} basename {} .rb)
+          CASKS=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Casks/*.rb' | xargs -I{} basename {} .rb)
           if [ -z "$CASKS" ]; then
             echo "No cask changes detected"
             echo "has_cask_changes=false" >> $GITHUB_OUTPUT

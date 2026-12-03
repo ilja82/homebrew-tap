@@ -25,7 +25,14 @@ jobs:
       - name: Get changes
         id: changed
         run: |
-          CASKS=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Casks/*.rb' | xargs -I{} basename {} .rb)
+          # A change to this workflow can break validation itself, so validate every cask and formula then.
+          WORKFLOW_CHANGED=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- '.github/workflows/pr-validation.yml')
+          if [ -n "$WORKFLOW_CHANGED" ]; then
+            echo "Workflow changed: validating all casks and formulae"
+            CASKS=$(find Casks -maxdepth 1 -name '*.rb' -exec basename {} .rb \; 2>/dev/null | sort)
+          else
+            CASKS=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Casks/*.rb' | xargs -I{} basename {} .rb)
+          fi
           if [ -z "$CASKS" ]; then
             echo "No cask changes detected"
             echo "has_cask_changes=false" >> $GITHUB_OUTPUT
@@ -36,7 +43,11 @@ jobs:
             echo "has_cask_changes=true" >> $GITHUB_OUTPUT
             echo "casks=$JSON_ARRAY" >> $GITHUB_OUTPUT
           fi
-          FORMULAE=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Formula/*.rb' | xargs -I{} basename {} .rb)
+          if [ -n "$WORKFLOW_CHANGED" ]; then
+            FORMULAE=$(find Formula -maxdepth 1 -name '*.rb' -exec basename {} .rb \; 2>/dev/null | sort)
+          else
+            FORMULAE=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'Formula/*.rb' | xargs -I{} basename {} .rb)
+          fi
           if [ -z "$FORMULAE" ]; then
             echo "No formula changes detected"
             echo "has_formula_changes=false" >> $GITHUB_OUTPUT

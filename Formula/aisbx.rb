@@ -10,23 +10,23 @@ class Aisbx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ilja82/aisbx/releases/download/v0.55.0.0/aisbx-0.55.0.0-aarch64-apple-darwin.tar.gz"
-      sha256 "20fcadfdd82b36a92c36a96dc51eee10439a536c4a0342560380f49c42c51059"
+      url "https://github.com/ilja82/aisbx/releases/download/v0.56.0.0/aisbx-0.56.0.0-aarch64-apple-darwin.tar.gz"
+      sha256 "f757b49c4b6ba7be16a284e995996bd4851c63cb79315355811b9c749f623ebe"
     end
     on_intel do
-      url "https://github.com/ilja82/aisbx/releases/download/v0.55.0.0/aisbx-0.55.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "8975f6cad018a6952741554e65e167f54ae4d0c5ca04caa8c0d4cbbe3b16a244"
+      url "https://github.com/ilja82/aisbx/releases/download/v0.56.0.0/aisbx-0.56.0.0-x86_64-apple-darwin.tar.gz"
+      sha256 "fb0eff7597283dd7edfbdba54959cae21d59bcb3fbd597539613b39df8ed866f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ilja82/aisbx/releases/download/v0.55.0.0/aisbx-0.55.0.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "65a40db3f9184854079ce11605eb90688e6d2f4eee9ffa27edd89cd948eb63ec"
+      url "https://github.com/ilja82/aisbx/releases/download/v0.56.0.0/aisbx-0.56.0.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "45ba1bacd361e7004e4ab860d75c1b56097e1000c465ba84c1d91671fccc236c"
     end
     on_intel do
-      url "https://github.com/ilja82/aisbx/releases/download/v0.55.0.0/aisbx-0.55.0.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "d07954d71021b5d4f7b27a0bcfd917cbaace2c1619e8d87781198348a7d61dae"
+      url "https://github.com/ilja82/aisbx/releases/download/v0.56.0.0/aisbx-0.56.0.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "696cde1260c01ebb0a40961b272dff1a71a409d272a9c0a318938bedc8d4e523"
     end
   end
 
